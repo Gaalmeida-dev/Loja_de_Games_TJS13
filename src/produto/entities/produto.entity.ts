@@ -1,5 +1,6 @@
 import { Column, Entity, ManyToOne, PrimaryGeneratedColumn } from "typeorm";
 import { Categoria } from "../../categoria/entities/categoria.entity";
+import { Usuario } from "../../usuario/entities/usuario.entity";
 
 @Entity({ name: "tb_produtos" })
 export class Produto {
@@ -16,8 +17,9 @@ export class Produto {
     @Column({ length: 255, nullable: true })
     foto: string;
 
-    @ManyToOne(() => Categoria, (categoria) => categoria.produto, {
-        onDelete: "CASCADE"
-    })
+    @ManyToOne(() => Categoria, (categoria) => categoria.produto, { onDelete: "CASCADE" })
     categoria: Categoria;
+
+    @ManyToOne(() => Usuario, (usuario) => usuario.produto, { onDelete: "CASCADE" })
+    usuario: Usuario;
 }
